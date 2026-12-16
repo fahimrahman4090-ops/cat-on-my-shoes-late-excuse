@@ -1,9 +1,24 @@
-import os
+"""A late excuse with a cat sitting on the evidence.
 
-ENTRY = "Sorry, running 10 minutes late — my cat sat on both my shoes and looked at me like moving her would need a court order."
+Both shoes, one stare, and a legal standard no human
+can meet before coffee: that is the whole delay.
+"""
 
-assert 1 <= len(ENTRY) <= 140 and "\n" not in ENTRY  # gate: one line, 1-140 chars
+from pathlib import Path
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-    fh.write(ENTRY)
+EXCUSE = (
+    "Sorry, running 10 minutes late — my cat sat on both my shoes "
+    "and looked at me like moving her would need a court order."
+)
+
+OUT = Path("/output/entry.txt")
+
+
+def write_excuse() -> None:
+    assert 1 <= len(EXCUSE) <= 140 and "\n" not in EXCUSE
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(EXCUSE, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    write_excuse()
